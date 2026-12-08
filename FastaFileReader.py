@@ -53,7 +53,7 @@ def read_sequences(filename):
 
     dna_sequence = []
 
-    for record in A.parse(filename, "fasta"):
+    for record in A.parse(f"Test Code/fasta files/{filename}", "fasta"):
 
         seq_obj = DNASequence(record.id, str(record.seq).strip().upper())
 
@@ -116,34 +116,36 @@ def write_report(filename, sequences, longest, average, high_gc):
 
 
     for i in range(len(sequences)):
-        sequence_details +=textwrap.dedent (f"""\
-            {sequences[i].sequence_id}
-            Length: {sequences[i].get_length()}
-            GC content: {(float(sequences[i].get_gc_content())):.1f}%
-            Nucleotide counts: {sequences[i].count_nucleotides()}
-            Reverse complement: {sequences[i].get_reverse_complement()}""") + "\n"
+        sequence_details +=(
+            f"\n\n{sequences[i].sequence_id}:\n"
+            f"Length: {sequences[i].get_length()}\n"
+            f"GC content: {(float(sequences[i].get_gc_content())):.1f}%\n"
+            f"Nucleotide counts: {sequences[i].count_nucleotides()}\n"
+            f"Reverse complement: {sequences[i].get_reverse_complement()}")
 
     with open (filename, "w", encoding = "utf-8") as file:
 
         report = textwrap.dedent(f"""\
-            DNA SEQUENCE ANALYSIS
-            =====================
+DNA SEQUENCE ANALYSIS
+=====================
 
-            Total sequences: {len(sequences)}
+Total sequences: {len(sequences)}
 
-            Sequence lengths:
-            {sequence_lengths}
+Sequence lengths:
 
-            Average sequence length: {average}
+{sequence_lengths}
 
-            Longest sequence:
-            {longest.get_length()}
+Average sequence length: {average}
 
-            High GC sequences:
-            {high_gc_str}
+Longest sequence:
 
-            Sequence details:
-            {sequence_details}""")
+{longest.get_length()}
+
+High GC sequences:
+
+{high_gc_str}
+
+Sequence details:{sequence_details}""")
 
         file.write(report)
             
@@ -193,12 +195,12 @@ def main():
     for i in range(len(high_gc)):
         high_gc_str += f"{high_gc[i]}\n"
 
-    print_statement = textwrap.dedent (f"""
-    {len(sequences)}
-    {average}
-    {longest.sequence_id}
-    {high_gc_str}
-    {sorted(sequence_set)}""")
+    print_statement =(
+    f"Total Sequences: {len(sequences)}\n"
+    f"Average Sequence Length: {average}\n"
+    f"Longest Sequence ID: {longest.sequence_id}\n\n"
+    f"High GC Content IDS:\n\n{high_gc_str}\n"
+    f"Common Nucleotides between first 2 sequences: {", ".join(sorted(sequence_set))}")
 
     print(print_statement)
 
